@@ -1,0 +1,30 @@
+{
+  "total_samples": 476,
+  "train_samples": 428,
+  "val_samples": 48,
+  "val_ratio": 0.10084033613445378,
+  "token_stats": {
+    "train_total": 76694,
+    "train_avg": 179.19158878504672,
+    "val_total": 9181,
+    "val_avg": 191.27083333333334
+  },
+  "category_distribution": {
+    "train": {
+      "stock_recommendations": 4,
+      "unknown": 390,
+      "analytical_reasoning": 8,
+      "comparative_analysis": 6,
+      "sector_macro": 10,
+      "edge_cases": 10
+    },
+    "val": {
+      "unknown": 43,
+      "edge_cases": 1,
+      "stock_recommendations": 1,
+      "sector_macro": 1,
+      "comparative_analysis": 1,
+      "analytical_reasoning": 1
+    }
+  }
+}

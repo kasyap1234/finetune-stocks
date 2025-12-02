@@ -1,0 +1,481 @@
+================================================================================
+ERNIE INDIAN STOCK MARKET FINE-TUNING - DATASET PREPARATION WORKFLOW
+================================================================================
+
+This document provides a visual guide to the complete data preparation pipeline.
+
+================================================================================
+PHASE 1: PREPARATION (30 MINUTES)
+================================================================================
+
+Step 1: Get API Keys
+─────────────────────────────────────────────────────────────────────────────
+  ✓ Choose at least ONE provider:
+    • Groq:     https://console.groq.com (⭐ Recommended)
+    • Cerebras: https://www.cerebras.ai
+    • Gemini:   https://aistudio.google.com/apikey
+
+  ✓ Sign up and create API key
+  ✓ Keep the key safe (you'll need it in next step)
+
+  Time: 10-15 minutes
+
+
+Step 2: Configure Environment
+─────────────────────────────────────────────────────────────────────────────
+  Option A (Automatic - Easiest):
+  ┌─────────────────────────────────────────────────────────┐
+  │ cd /root/finetuning/fine-tuning                          │
+  │ chmod +x setup_env.sh                                   │
+  │ ./setup_env.sh                                          │
+  │ # Enter your API key when prompted                      │
+  └─────────────────────────────────────────────────────────┘
+
+  Option B (Manual):
+  ┌─────────────────────────────────────────────────────────┐
+  │ cd /root/finetuning/fine-tuning                          │
+  │ python3 -m venv venv                                    │
+  │ source venv/bin/activate                                │
+  │ pip install -r ../requirements.txt                      │
+  │ # Create .env with your API keys                        │
+  │ echo 'GROQ_API_KEY=your_key' > .env                     │
+  └─────────────────────────────────────────────────────────┘
+
+  Time: 5-10 minutes
+
+
+================================================================================
+PHASE 2: DATA GENERATION (2-3 HOURS)
+================================================================================
+
+The Data Pipeline: 5 Stages
+
+INPUT DATA                   PROCESSING               OUTPUT
+═════════════════════════════════════════════════════════════════════════════
+
+Nifty 50          ──→   Stage 1: Fetch        ──→  Stock Data
+Tickers List          Fundamentals               (50 JSON files)
+                      (2-3 min)
+                      
+Stock Data        ──→   Stage 2: Generate    ──→  Template Conv
+(Fundamentals)         Conversations             (~600 Q&As)
+                       (< 1 min)
+                       
+Template Conv     ──→   Stage 3: Generate    ──→  Raw Conv
++ Seed Data           Synthetic Data             (~500-2000)
+                       (API CALLS)               (VARIES)
+                       (1-3 hours)
+                       
+Raw Conv          ──→   Stage 4: Filter      ──→  Filtered Conv
+                       & Validate               (~425 high-quality)
+                       (< 1 min)
+                       
+Filtered Conv     ──→   Stage 5: Prepare     ──→  TRAIN SET
+                       Dataset                 (~382 samples)
+                       (< 1 min)               + VAL SET
+                                               (~43 samples)
+
+═════════════════════════════════════════════════════════════════════════════
+
+
+STAGE 1: FETCH FUNDAMENTALS (2-3 minutes)
+─────────────────────────────────────────────────────────────────────────────
+Command:
+  cd /root/finetuning/fine-tuning
+  python3 scripts/fetch_fundamentals.py
+
+Output:
+  ✓ Created: data/raw_fundamentals/fundamentals_YYYY-MM-DD.json
+  ✓ Contains: Valuation metrics, profitability, growth, balance sheet data
+  ✓ For: 50 Nifty 50 stocks
+
+Verification:
+  ls -lh data/raw_fundamentals/
+  # Should see a JSON file, typically 200-500 KB
+
+
+STAGE 2: GENERATE CONVERSATION TEMPLATES (< 1 minute)
+─────────────────────────────────────────────────────────────────────────────
+Command:
+  python3 scripts/generate_conversations.py
+
+Output:
+  ✓ Created: data/conversations.jsonl
+  ✓ Contains: ~600 template conversations
+  ✓ Types: Valuation, profitability, growth, sector analysis
+
+Verification:
+  wc -l data/conversations.jsonl     # Should be ~600
+  head -1 data/conversations.jsonl | python3 -m json.tool
+
+
+STAGE 3: GENERATE SYNTHETIC DATA (⏱️ MAIN WAITING PHASE)
+─────────────────────────────────────────────────────────────────────────────
+Command (Choose based on your needs):
+
+  Quick Test (15-30 min):
+  ┌─────────────────────────────────────────────────────────┐
+  │ python3 scripts/generate_synthetic.py --samples 100     │
+  └─────────────────────────────────────────────────────────┘
+
+  Recommended (1-2 hours):
+  ┌─────────────────────────────────────────────────────────┐
+  │ python3 scripts/generate_synthetic.py --samples 500     │
+  │          --providers groq,cerebras                      │
+  └─────────────────────────────────────────────────────────┘
+
+  High Quality (3+ hours):
+  ┌─────────────────────────────────────────────────────────┐
+  │ python3 scripts/generate_synthetic.py --samples 2000    │
+  │          --providers groq,cerebras,gemini               │
+  └─────────────────────────────────────────────────────────┘
+
+Progress Monitoring:
+  In another terminal:
+  watch -n 5 'wc -l data/raw_conversations.jsonl'
+  # Shows updated count every 5 seconds
+
+Output:
+  ✓ Created: data/raw_conversations.jsonl
+  ✓ Contains: Generated conversations
+  ✓ Format: ShareGPT format (human/gpt alternating)
+
+Verification:
+  wc -l data/raw_conversations.jsonl
+  # Should match (or be close to) --samples count
+
+
+STAGE 4: FILTER & VALIDATE (< 1 minute)
+─────────────────────────────────────────────────────────────────────────────
+Command:
+  python3 scripts/quality_filter.py
+
+Output:
+  ✓ Created: data/filtered_conversations.jsonl
+  ✓ Shows: Filter statistics
+
+Example Output:
+  ┌─────────────────────────────────────────────────────────┐
+  │ === Filter Summary ===                                   │
+  │ Total        : 500                                       │
+  │ Kept         : 425                                       │
+  │ Short (<120 words) : 45                                  │
+  │ Schema issues: 15                                        │
+  │ Missing India/Reasoning keywords: 10                     │
+  │ Duplicates   : 5                                         │
+  └─────────────────────────────────────────────────────────┘
+
+Interpretation:
+  Keep rate: 425/500 = 85% (Good! 80%+ is excellent)
+  This means 85% of raw data met quality standards
+
+
+STAGE 5: PREPARE TRAINING DATASET (< 1 minute)
+─────────────────────────────────────────────────────────────────────────────
+Command:
+  python3 scripts/prepare_dataset.py --val-ratio 0.1
+
+Output:
+  ✓ Created: data/train.jsonl (90% of data)
+  ✓ Created: data/val.jsonl (10% of data)
+
+Example Output:
+  ┌─────────────────────────────────────────────────────────┐
+  │ Total samples : 425                                      │
+  │ Train samples : 382 -> data/train.jsonl                  │
+  │ Val samples   : 43 -> data/val.jsonl                     │
+  └─────────────────────────────────────────────────────────┘
+
+Verification:
+  wc -l data/train.jsonl data/val.jsonl
+  head -1 data/train.jsonl | python3 -m json.tool
+  # Should show "text" field with format:
+  # "User: <question>\nAssistant: <answer>\n</s>"
+
+
+================================================================================
+PHASE 3: QUALITY ASSURANCE (15 MINUTES)
+================================================================================
+
+Inspect Generated Data
+─────────────────────────────────────────────────────────────────────────────
+Command:
+  python3 scripts/inspect_data.py
+
+Shows:
+  ✓ Sample conversations
+  ✓ Average length statistics
+  ✓ Keyword frequency
+  ✓ Format validation
+
+
+Spot Check Quality (Manual Review)
+─────────────────────────────────────────────────────────────────────────────
+Command:
+  python3 scripts/spot_check.py
+
+Do this:
+  1. Read 5-10 random samples
+  2. Verify they contain:
+     ✓ Real stock names
+     ✓ Indian market context (NSE, RBI, sectors)
+     ✓ Proper Q&A format
+     ✓ Analytical reasoning
+
+
+Manual Verification
+─────────────────────────────────────────────────────────────────────────────
+Commands:
+  # View sample conversation
+  head -1 data/train.jsonl | python3 -m json.tool
+
+  # Count statistics
+  python3 -c "
+  import json
+  convs = [json.loads(l) for l in open('data/train.jsonl')]
+  lengths = [len(c['text'].split()) for c in convs]
+  print(f'Total: {len(convs)}')
+  print(f'Avg: {sum(lengths)/len(lengths):.0f} words')
+  print(f'Min: {min(lengths)} words')
+  print(f'Max: {max(lengths)} words')
+  "
+
+
+================================================================================
+PHASE 4: READINESS CHECK (5 MINUTES)
+================================================================================
+
+Pre-Fine-Tuning Verification
+─────────────────────────────────────────────────────────────────────────────
+
+Files Ready?
+  ☐ data/train.jsonl exists
+  ☐ data/val.jsonl exists
+  ☐ Both are not empty
+  ☐ File sizes: train > 1 MB, val > 100 KB
+
+Data Quality?
+  ☐ Filter keep rate > 80%
+  ☐ Average conversation > 200 words
+  ☐ Spot checks look good
+  ☐ Format is valid JSON
+
+Configuration?
+  ☐ config.yaml is updated
+  ☐ Hardware ready (GPU available)
+  ☐ Virtual environment active
+
+Quick Check Command:
+  ┌─────────────────────────────────────────────────────────┐
+  │ ls -lh data/{train,val}.jsonl                           │
+  │ wc -l data/{train,val}.jsonl                            │
+  │ head -1 data/train.jsonl | python3 -m json.tool         │
+  └─────────────────────────────────────────────────────────┘
+
+
+================================================================================
+PHASE 5: COMPLETE WORKFLOW COMMANDS
+================================================================================
+
+One-Command Quick Start:
+─────────────────────────────────────────────────────────────────────────────
+  cd /root/finetuning/fine-tuning
+  ./quickstart.sh
+  
+  This runs stages 1-2 and asks if you want to start fine-tuning
+
+
+Step-by-Step Command Sequence:
+─────────────────────────────────────────────────────────────────────────────
+  cd /root/finetuning/fine-tuning
+  source venv/bin/activate          # Activate environment
+  source .env                        # Load API keys
+  
+  python3 scripts/fetch_fundamentals.py      # Stage 1
+  python3 scripts/generate_conversations.py  # Stage 2
+  python3 scripts/generate_synthetic.py \
+      --samples 500 \               # Stage 3
+      --providers groq,cerebras
+  python3 scripts/quality_filter.py          # Stage 4
+  python3 scripts/prepare_dataset.py         # Stage 5
+  
+  # Verify
+  python3 scripts/inspect_data.py
+  python3 scripts/spot_check.py
+  
+  # Ready for fine-tuning!
+  python3 scripts/finetune.py
+
+
+================================================================================
+TIMELINE ESTIMATES
+================================================================================
+
+Small Dataset (100 conversations):
+  Stage 1: Fundamentals       2-3 min
+  Stage 2: Conversations     < 1 min
+  Stage 3: Synthetic Data    15-30 min
+  Stage 4: Filter            < 1 min
+  Stage 5: Prepare           < 1 min
+  ─────────────────────────────────────
+  TOTAL:                    ~20-35 min
+
+
+Medium Dataset (500 conversations) - RECOMMENDED:
+  Stage 1: Fundamentals       2-3 min
+  Stage 2: Conversations     < 1 min
+  Stage 3: Synthetic Data    1-2 hours
+  Stage 4: Filter            < 1 min
+  Stage 5: Prepare           < 1 min
+  ─────────────────────────────────────
+  TOTAL:                    ~1.5-2.5 hours
+
+
+Large Dataset (2000 conversations):
+  Stage 1: Fundamentals       2-3 min
+  Stage 2: Conversations     < 1 min
+  Stage 3: Synthetic Data    3-5 hours
+  Stage 4: Filter            < 1 min
+  Stage 5: Prepare           < 1 min
+  ─────────────────────────────────────
+  TOTAL:                    ~3-5 hours
+
+
+================================================================================
+TROUBLESHOOTING QUICK REFERENCE
+================================================================================
+
+Problem: "API key not found"
+Solution: Check .env file exists and key is set
+  source .env
+  echo $GROQ_API_KEY
+
+Problem: "Rate limit error (429)"
+Solution: Use multiple providers
+  python3 scripts/generate_synthetic.py \
+      --samples 500 \
+      --providers groq,cerebras,gemini
+
+Problem: "Very low keep rate"
+Solution: Check sample quality
+  head -1 data/raw_conversations.jsonl | python3 -m json.tool
+
+Problem: "Out of disk space"
+Solution: Delete intermediate files
+  rm data/conversations.jsonl
+  rm data/raw_conversations.jsonl
+
+Problem: "Generation very slow"
+Solution: Check which provider is being used
+  See output for provider name
+  Try alternating provider: --providers cerebras
+
+See full troubleshooting in:
+  - API_SETUP.md
+  - DATASET_PREPARATION.md
+  - DATASET_CHECKLIST.md
+
+
+================================================================================
+NEXT STEPS AFTER DATASET PREPARATION
+================================================================================
+
+1. Fine-Tune the Model:
+   python3 scripts/finetune.py
+   (Takes 8-12 hours with GPU)
+
+2. Monitor Training:
+   tensorboard --logdir outputs/
+
+3. Test Inference:
+   python3 scripts/inference.py --prompt "Analyze TCS stock"
+
+4. Evaluate Model:
+   python3 scripts/evaluate_model.py
+
+5. Use Fine-Tuned Model:
+   from unsloth import FastLanguageModel
+   model, tokenizer = FastLanguageModel.from_pretrained(
+       model_name='outputs/ernie-indian-stocks/merged_16bit'
+   )
+
+
+================================================================================
+DETAILED DOCUMENTATION
+================================================================================
+
+For more information, see:
+
+1. README_DATASET_SETUP.md
+   - Overview and quick start
+   - Quality metrics
+   - Expected output
+
+2. API_SETUP.md
+   - How to get API keys
+   - Environment configuration
+   - Troubleshooting
+
+3. DATASET_PREPARATION.md
+   - Complete pipeline walkthrough
+   - Stage-by-stage details
+   - Advanced configuration
+
+4. QUICK_START_COMMANDS.md
+   - Command reference
+   - Copy-paste ready commands
+   - Performance tips
+
+5. DATASET_CHECKLIST.md
+   - Progress tracking
+   - Quality verification
+   - Pre-training checklist
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+Your dataset is ready when:
+
+✅ Data Files Exist
+   - data/train.jsonl (> 1 MB)
+   - data/val.jsonl (> 100 KB)
+
+✅ Data Quality
+   - Filter keep rate > 80%
+   - Average length > 200 words
+   - Indian market context present
+   - Spot checks approved
+
+✅ Configuration Ready
+   - config.yaml updated
+   - System prompt configured
+   - Hardware prepared
+
+✅ Verification Complete
+   - inspect_data.py shows good stats
+   - spot_check.py shows good samples
+   - File format is valid JSON
+
+
+================================================================================
+SUMMARY
+================================================================================
+
+This workflow takes 2-3 hours and produces a high-quality dataset for
+fine-tuning ERNIE 4.5 on Indian stock market fundamentals.
+
+Cost: $0 (using free API tiers)
+Quality: Production-ready
+Complexity: Automated with minimal manual intervention
+
+Ready to start? Run:
+  cd /root/finetuning/fine-tuning
+  ./setup_env.sh
+
+Questions? Check the README and documentation files above.
+
+Happy fine-tuning! 🚀
+
+================================================================================
+

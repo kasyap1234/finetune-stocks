@@ -1,0 +1,82 @@
+# ERNIE Indian Stock Market Fine-tuning Configuration
+# Optimized for L40S GPU with 46GB VRAM
+
+# Model Configuration
+model:
+    name: "unsloth/ERNIE-4.5-21B-A3B-Thinking"
+    max_seq_length: 4096
+    load_in_4bit: true
+    dtype: null # Auto-detect
+    device_map: "auto"
+
+# LoRA Configuration
+lora:
+    r: 32 # Increased rank for 46GB VRAM
+    lora_alpha: 64 # Scaling factor, typically 2x rank
+    lora_dropout: 0.05 # Small dropout for regularization
+    bias: "none" # Can be "none", "all", or "lora_only"
+    target_modules: # Modules to apply LoRA to
+        - "q_proj"
+        - "k_proj"
+        - "v_proj"
+        - "o_proj"
+        - "gate_proj"
+        - "up_proj"
+        - "down_proj"
+    use_gradient_checkpointing: true # Saves VRAM
+    use_rslora: false # Rank-stabilized LoRA
+    loftq_config: null # LoFTQ configuration
+
+# Training Configuration
+training:
+    batch_size: 4 # Per-device batch size (4 for 46GB VRAM L40S)
+    gradient_accumulation_steps: 4 # Effective batch = 4 * 4 = 16
+    num_train_epochs: 3 # 3 epochs for 897 samples to avoid overfitting
+    learning_rate: 2e-4 # Slightly higher LR for fewer samples
+    warmup_steps: 30 # Reduced warmup for smaller dataset
+    weight_decay: 0.01
+    lr_scheduler_type: "cosine"
+    optimizer: "adamw_8bit"
+
+    # Logging and Checkpointing
+    logging_steps: 10
+    save_steps: 100
+    save_strategy: "steps"
+    eval_strategy: "steps"
+    eval_steps: 100
+
+    # Generation
+    seed: 3407
+    remove_unused_columns: true
+    packing: false # Disable packing to train on all 897 individual samples
+    report_to: "none" # Can be "wandb" for weights & biases
+
+# Data Configuration
+data:
+    dataset_file: "data/train.jsonl"
+    text_field: "text"
+    val_split_ratio: 0.1 # 10% for validation
+    max_samples: null # null = use all samples
+
+# Output Configuration
+output:
+    directory: "outputs/ernie-indian-stocks-v2"
+    save_merged_16bit: true
+    save_lora_adapters: true
+    push_to_hub: false # Set to true to push to HuggingFace Hub
+    hub_repo_id: null # Your HF repo ID
+
+# Hardware Configuration
+hardware:
+    device: "cuda" # cuda, cpu, mps
+    mixed_precision: "bf16" # Use bf16 for better stability with large batch
+    max_grad_norm: 1.0
+
+# Inference Configuration
+inference:
+    max_new_tokens: 512
+    temperature: 0.7
+    top_p: 0.9
+    top_k: 50
+    do_sample: true
+    repetition_penalty: 1.0

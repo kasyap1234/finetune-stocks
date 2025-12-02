@@ -1,0 +1,38 @@
+{
+  "volume_metrics": {
+    "total_samples": 897,
+    "total_words": 223301,
+    "total_tokens": 409564,
+    "avg_words": 248.94202898550725,
+    "avg_tokens": 456.5930880713489,
+    "min_words": 45,
+    "max_words": 1040,
+    "min_tokens": 60,
+    "max_tokens": 1926
+  },
+  "distribution": {
+    "by_stock": {
+      "unknown": 897
+    },
+    "by_sector": {
+      "unknown": 897
+    },
+    "by_category": {
+      "unknown": 897
+    },
+    "by_source": {
+      "unknown": 897
+    }
+  },
+  "coverage": {
+    "stocks_covered": 1,
+    "sectors_covered": 1,
+    "categories_covered": 1,
+    "sources_covered": 1
+  },
+  "training_readiness": {
+    "samples_within_token_limit": 897,
+    "samples_exceeding_token_limit": 0,
+    "percentage_within_limit": 100.0
+  }
+}

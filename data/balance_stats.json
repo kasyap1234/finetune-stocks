@@ -1,0 +1,75 @@
+{
+  "total_samples": 476,
+  "stocks_covered": 20,
+  "sectors_covered": 8,
+  "categories_covered": 6,
+  "stock_distribution": {
+    "unknown": 433,
+    "ICICIPRULI.NS": 3,
+    "JIOFINSERV.NS": 1,
+    "TITAN.NS": 1,
+    "IOC.NS": 1,
+    "LUPIN.NS": 2,
+    "BOSCHIND.NS": 6,
+    "SBIN.NS": 1,
+    "INFY.NS": 3,
+    "ASIANPAINT.NS": 1,
+    "BAJAJFINSV.NS": 3,
+    "HDFC.NS": 2,
+    "KOTAKBANK.NS": 2,
+    "CIPLA.NS": 1,
+    "HEROMOTOCO.NS": 2,
+    "HINDALCO.NS": 3,
+    "NESTLEIND.NS": 3,
+    "BAJAJAUT.NS": 2,
+    "TATASTEEL.NS": 3,
+    "MAXHEALTH.NS": 3
+  },
+  "sector_distribution": {
+    "it": 441,
+    "financials": 13,
+    "metals": 3,
+    "energy": 4,
+    "pharma": 4,
+    "automobile": 5,
+    "unknown": 3,
+    "consumer": 3
+  },
+  "category_distribution": {
+    "unknown": 433,
+    "sector_macro": 11,
+    "edge_cases": 11,
+    "analytical_reasoning": 9,
+    "comparative_analysis": 7,
+    "stock_recommendations": 5
+  },
+  "source_distribution": {
+    "template": 433,
+    "synthetic": 43
+  },
+  "under_represented": {
+    "stocks": [
+      "JIOFINSERV.NS",
+      "TITAN.NS",
+      "IOC.NS",
+      "SBIN.NS",
+      "ASIANPAINT.NS",
+      "CIPLA.NS"
+    ],
+    "sectors": [
+      "metals",
+      "energy",
+      "pharma",
+      "automobile",
+      "unknown",
+      "consumer"
+    ],
+    "categories": [
+      "sector_macro",
+      "edge_cases",
+      "analytical_reasoning",
+      "comparative_analysis",
+      "stock_recommendations"
+    ]
+  }
+}

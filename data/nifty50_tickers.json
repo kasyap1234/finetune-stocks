@@ -1,0 +1,305 @@
+{
+  "nifty50_stocks": [
+    {
+      "name": "Reliance Industries",
+      "ticker": "RELIANCE.NS",
+      "sector": "Energy",
+      "industry": "Oil & Gas"
+    },
+    {
+      "name": "TCS",
+      "ticker": "TCS.NS",
+      "sector": "IT",
+      "industry": "IT Services"
+    },
+    {
+      "name": "HDFC Bank",
+      "ticker": "HDFCBANK.NS",
+      "sector": "Financials",
+      "industry": "Banking"
+    },
+    {
+      "name": "Infosys",
+      "ticker": "INFY.NS",
+      "sector": "IT",
+      "industry": "IT Services"
+    },
+    {
+      "name": "Wipro",
+      "ticker": "WIPRO.NS",
+      "sector": "IT",
+      "industry": "IT Services"
+    },
+    {
+      "name": "ICICI Bank",
+      "ticker": "ICICIBANK.NS",
+      "sector": "Financials",
+      "industry": "Banking"
+    },
+    {
+      "name": "Hindustan Unilever",
+      "ticker": "HINDUNILVR.NS",
+      "sector": "Consumer",
+      "industry": "FMCG"
+    },
+    {
+      "name": "Bajaj Finance",
+      "ticker": "BAJAJFINSV.NS",
+      "sector": "Financials",
+      "industry": "Non-Banking Finance"
+    },
+    {
+      "name": "ITC",
+      "ticker": "ITC.NS",
+      "sector": "Consumer",
+      "industry": "Diversified"
+    },
+    {
+      "name": "Kotak Mahindra Bank",
+      "ticker": "KOTAKBANK.NS",
+      "sector": "Financials",
+      "industry": "Banking"
+    },
+    {
+      "name": "Larsen & Toubro",
+      "ticker": "LT.NS",
+      "sector": "Capital Goods",
+      "industry": "Engineering & Construction"
+    },
+    {
+      "name": "Axis Bank",
+      "ticker": "AXISBANK.NS",
+      "sector": "Financials",
+      "industry": "Banking"
+    },
+    {
+      "name": "Maruti Suzuki",
+      "ticker": "MARUTI.NS",
+      "sector": "Automobile",
+      "industry": "Four Wheelers"
+    },
+    {
+      "name": "HDFC",
+      "ticker": "HDFC.NS",
+      "sector": "Financials",
+      "industry": "Housing Finance"
+    },
+    {
+      "name": "Bharti Airtel",
+      "ticker": "BHARTIARTL.NS",
+      "sector": "Telecom",
+      "industry": "Telecom Services"
+    },
+    {
+      "name": "Asian Paints",
+      "ticker": "ASIANPAINT.NS",
+      "sector": "Consumer",
+      "industry": "Chemicals & Paints"
+    },
+    {
+      "name": "State Bank of India",
+      "ticker": "SBIN.NS",
+      "sector": "Financials",
+      "industry": "Banking"
+    },
+    {
+      "name": "Jio Financial Services",
+      "ticker": "JIOFINSERV.NS",
+      "sector": "Financials",
+      "industry": "Non-Banking Finance"
+    },
+    {
+      "name": "Power Grid Corporation",
+      "ticker": "POWERGRID.NS",
+      "sector": "Utilities",
+      "industry": "Power"
+    },
+    {
+      "name": "Titan Company",
+      "ticker": "TITAN.NS",
+      "sector": "Consumer",
+      "industry": "Jewellery"
+    },
+    {
+      "name": "Sundar Pichai Group",
+      "ticker": "SUNPHARMA.NS",
+      "sector": "Pharma",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Tata Steel",
+      "ticker": "TATASTEEL.NS",
+      "sector": "Metals",
+      "industry": "Steel"
+    },
+    {
+      "name": "NTPC",
+      "ticker": "NTPC.NS",
+      "sector": "Utilities",
+      "industry": "Power"
+    },
+    {
+      "name": "Nestle India",
+      "ticker": "NESTLEIND.NS",
+      "sector": "Consumer",
+      "industry": "Food Products"
+    },
+    {
+      "name": "UltraTech Cement",
+      "ticker": "ULTRACEMCO.NS",
+      "sector": "Materials",
+      "industry": "Cement"
+    },
+    {
+      "name": "Tech Mahindra",
+      "ticker": "TECHM.NS",
+      "sector": "IT",
+      "industry": "IT Services"
+    },
+    {
+      "name": "HCL Technologies",
+      "ticker": "HCLTECH.NS",
+      "sector": "IT",
+      "industry": "IT Services"
+    },
+    {
+      "name": "Grasim Industries",
+      "ticker": "GRASIM.NS",
+      "sector": "Materials",
+      "industry": "Diversified"
+    },
+    {
+      "name": "Shriram Finance",
+      "ticker": "SHRIRAMFIN.NS",
+      "sector": "Financials",
+      "industry": "Non-Banking Finance"
+    },
+    {
+      "name": "Bajaj Auto",
+      "ticker": "BAJAJAUT.NS",
+      "sector": "Automobile",
+      "industry": "Two Wheelers"
+    },
+    {
+      "name": "Hero MotoCorp",
+      "ticker": "HEROMOTOCO.NS",
+      "sector": "Automobile",
+      "industry": "Two Wheelers"
+    },
+    {
+      "name": "Mahindra & Mahindra",
+      "ticker": "M&M.NS",
+      "sector": "Automobile",
+      "industry": "Four Wheelers"
+    },
+    {
+      "name": "Cipla",
+      "ticker": "CIPLA.NS",
+      "sector": "Pharma",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Dr. Reddy's Laboratories",
+      "ticker": "DRREDDY.NS",
+      "sector": "Pharma",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Apollo Hospitals",
+      "ticker": "APOLLOHOSP.NS",
+      "sector": "Healthcare",
+      "industry": "Hospitals"
+    },
+    {
+      "name": "Lupin",
+      "ticker": "LUPIN.NS",
+      "sector": "Pharma",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "name": "Eicher Motors",
+      "ticker": "EICHERMOT.NS",
+      "sector": "Automobile",
+      "industry": "Two Wheelers"
+    },
+    {
+      "name": "Hindalco Industries",
+      "ticker": "HINDALCO.NS",
+      "sector": "Metals",
+      "industry": "Aluminium"
+    },
+    {
+      "name": "Coal India",
+      "ticker": "COALINDIA.NS",
+      "sector": "Energy",
+      "industry": "Coal"
+    },
+    {
+      "name": "IOC",
+      "ticker": "IOC.NS",
+      "sector": "Energy",
+      "industry": "Oil & Gas"
+    },
+    {
+      "name": "BPCL",
+      "ticker": "BPCL.NS",
+      "sector": "Energy",
+      "industry": "Oil & Gas"
+    },
+    {
+      "name": "SBI Life Insurance",
+      "ticker": "SBILIFE.NS",
+      "sector": "Financials",
+      "industry": "Insurance"
+    },
+    {
+      "name": "HDFC Life Insurance",
+      "ticker": "HDFCLIFE.NS",
+      "sector": "Financials",
+      "industry": "Insurance"
+    },
+    {
+      "name": "Bajaj Finserv",
+      "ticker": "BAJAJFINSV.NS",
+      "sector": "Financials",
+      "industry": "Non-Banking Finance"
+    },
+    {
+      "name": "Max Healthcare",
+      "ticker": "MAXHEALTH.NS",
+      "sector": "Healthcare",
+      "industry": "Hospitals"
+    },
+    {
+      "name": "Britannia Industries",
+      "ticker": "BRITANNIA.NS",
+      "sector": "Consumer",
+      "industry": "Food Products"
+    },
+    {
+      "name": "Pidilite Industries",
+      "ticker": "PIDILITIND.NS",
+      "sector": "Chemicals",
+      "industry": "Chemicals"
+    },
+    {
+      "name": "Bosch India",
+      "ticker": "BOSCHIND.NS",
+      "sector": "Capital Goods",
+      "industry": "Auto Components"
+    },
+    {
+      "name": "ICICI Prudential",
+      "ticker": "ICICIPRULI.NS",
+      "sector": "Financials",
+      "industry": "Insurance"
+    },
+    {
+      "name": "NMDC",
+      "ticker": "NMDC.NS",
+      "sector": "Metals",
+      "industry": "Iron Ore"
+    }
+  ]
+}
+
